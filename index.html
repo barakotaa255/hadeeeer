@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كل سنة وأنتِ حبيبتي يا هدير 💖</title>
+    <!-- Google Fonts for beautiful Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700&family=El+Messiri:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --primary-hover: #ff758f;
+            --accent: #ffd700;
+            --bg-dark: #0f051d;
+            --bg-gradient: linear-gradient(135deg, #0f051d 0%, #2c0c30 50%, #0f051d 100%);
+            --text-light: #fff0f3;
+            --card-bg: rgba(255, 255, 255, 0.07);
+            --card-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            direction: rtl;
+        }
+
+        /* Canvas background for floating hearts */
+        #canvas-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Ambient light effects */
+        .ambient-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 77, 109, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(40px);
+            pointer-events: none;
+            animation: pulseGlow 10s infinite alternate;
+        }
+
+        .glow-1 { top: 10%; right: 10%; }
+        .glow-2 { bottom: 10%; left: 10%; animation-delay: 5s; }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.3); opacity: 0.9; }
+        }
+
+        /* Intro Envelope Card */
+        .envelope-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 90%;
+            width: 450px;
+        }
+
+        .envelope-container.fade-out {
+            opacity: 0;
+            transform: scale(0.8) translateY(-50px);
+            pointer-events: none;
+        }
+
+        .envelope-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .envelope-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(255, 77, 109, 0.25);
+            border-color: rgba(255, 77, 109, 0.4);
+        }
+
+        .envelope-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: rotate(45deg);
+            transition: 0.8s;
+        }
+
+        .envelope-card:hover::before {
+            left: 120%;
+        }
+
+        .glowing-heart-btn {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary), #c9184a);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 0 30px rgba(255, 77, 109, 0.6);
+            animation: heartbeat 1.4s infinite;
+            font-size: 2.5rem;
+            color: white;
+            transition: transform 0.2s;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 77, 109, 0.5); }
+            20% { transform: scale(1.1); box-shadow: 0 0 35px rgba(255, 77, 109, 0.8); }
+            40% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 77, 109, 0.5); }
+            60% { transform: scale(1.15); box-shadow: 0 0 45px rgba(255, 77, 109, 0.9); }
+            80%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 77, 109, 0.5); }
+        }
+
+        .envelope-title {
+            font-family: 'El Messiri', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-light);
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .envelope-subtitle {
+            font-size: 0.95rem;
+            color: #ffb5a7;
+            letter-spacing: 0.5px;
+        }
+
+        /* Storybook Slides Container */
+        .story-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .story-container.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Slideshow elements */
+        .slides-wrapper {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            height: 480px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9) rotate(-2deg);
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            pointer-events: all;
+            z-index: 20;
+        }
+
+        .slide.prev {
+            opacity: 0;
+            transform: scale(0.85) translateX(100px) rotate(5deg);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Beautiful Typography for story */
+        .slide-num {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            background: rgba(255, 77, 109, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 77, 109, 0.2);
+        }
+
+        .slide-title {
+            font-family: 'El Messiri', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            line-height: 1.4;
+        }
+
+        .slide-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #f7e1d7;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            font-weight: 300;
+            max-width: 90%;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* SVG Decorative Icon inside Slide */
+        .slide-icon {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 8px rgba(255, 77, 109, 0.4));
+            animation: floatIcon 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        /* Controls */
+        .controls-wrapper {
+            position: absolute;
+            bottom: -70px;
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:active {
+            transform: translateY(1px);
+        }
+
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Music Controls */
+        .audio-control {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .audio-control:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Confetti Button in Final Slide */
+        .sparkle-btn {
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            border: none;
+            color: #0f051d;
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
+            animation: pulseBtn 2s infinite alternate;
+        }
+
+        .sparkle-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.04); }
+        }
+
+        /* Responsive design for Mobile screens */
+        @media (max-width: 480px) {
+            .slides-wrapper {
+                height: 520px;
+            }
+            .slide-title {
+                font-size: 1.7rem;
+            }
+            .slide-text {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            .controls-wrapper {
+                bottom: -65px;
+            }
+            .nav-btn {
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+            .envelope-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Light glows for background decoration -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Hidden Background Music -->
+    <!-- ملاحظة: يمكنك تغيير رابط الموسيقى أدناه برابط لأغنية هدير المفضلة (بصيغة mp3 مباشرة) -->
+    <audio id="bg-music" loop>
+        <source src="https://haddeer144562677765552.edgeone.dev/" type="audio/wav">
+    </audio>
+
+    <!-- Canvas for Floating Hearts -->
+    <canvas id="canvas-hearts"></canvas>
+
+    <!-- Music Control (Visible after opening envelope) -->
+    <button class="audio-control" id="music-toggle" style="display:none;" title="تشغيل/إيقاف الموسيقى">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" id="speaker-waves"></path>
+        </svg>
+    </button>
+
+    <!-- INTRO ENVELOPE CARD -->
+    <div class="envelope-container" id="intro-screen">
+        <div class="envelope-card" onclick="startSurprise()">
+            <div class="glowing-heart-btn">
+                💖
+            </div>
+            <h1 class="envelope-title">مفاجأة مخصصة لجميلتي هدير ✨</h1>
+            <p class="envelope-subtitle">هناك رسالة دافئة تنتظركِ في الداخل.. اضغطي لفتحها 💌</p>
+        </div>
+    </div>
+
+    <!-- MAIN STORYBOOK SLIDER -->
+    <div class="story-container" id="story-screen">
+        <div class="slides-wrapper">
+            
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <div class="slide-num">البداية 🌸</div>
+                <div class="slide-icon">
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
+                        <path d="M50 85 C10 55, 10 25, 50 25 C90 25, 90 55, 50 85 Z" fill="#ff4d6d"/>
+                        <path d="M45 40 Q50 35 55 40 T65 50" fill="none" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 class="slide-title">كل سنة وأنتِ حبيبتي 💖</h2>
+                <p class="slide-text">
+                    كل سنة وانتِ حبيبتي، وكل سنة وانتِ <span class="highlight">أجمل وأحلى بنوته</span> في حياتي.
+                </p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="slide-num">يوم مميز 🌟</div>
+                <div class="slide-icon">
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
+                        <polygon points="50,15 61,38 86,41 67,59 72,84 50,71 28,84 33,59 14,41 39,38" fill="#ffd700"/>
+                        <path d="M40,50 Q50,45 60,50" fill="none" stroke="#ff4d6d" stroke-width="3"/>
+                    </svg>
+                </div>
+                <h2 class="slide-title">ضحكتي ونعمتي الأولى ✨</h2>
+                <p class="slide-text">
+                    النهاردة مش مجرد يوم في السنة، النهاردة اليوم اللي <span class="highlight">اتولدت فيه ضحكتي</span>، واليوم اللي وجودك فيه خلى للدنيا دي شكل تاني خالص. لو هكتبلك عن حبك، فـ الكلام مش هيكفي، ولو هعد النعم اللي في حياتي، فـ انتِ هتكوني أوّلها وأجملها.
+                </p>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <div class="slide-num">أمان أيامي 🤗</div>
+                <div class="slide-icon">
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
+                        <circle cx="50" cy="50" r="35" fill="none" stroke="#ff758f" stroke-width="6"/>
+                        <path d="M35 45 Q40 50 45 45 M55 45 Q60 50 65 45" stroke="#ff758f" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <path d="M40 65 Q50 75 60 65" stroke="#ffd700" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                <h2 class="slide-title">أكثر من مجرد حبيبة 💕</h2>
+                <p class="slide-text">
+                    انتِ مش بس حبيبتي، انتِ <span class="highlight">صاحبتي وشريكة أيامي</span> والأمان اللي بهرب ليه من كل حاجة. كل ضحكة منك بتغير يومي، وكل كلمة منك بتهوّن عليا الدنيا.
+                </p>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide">
+                <div class="slide-num">الوجود الصادق 🎈</div>
+                <div class="slide-icon">
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
+                        <path d="M50 20 L80 40 L80 75 L20 75 L20 40 Z" fill="none" stroke="#ffd700" stroke-width="4"/>
+                        <path d="M20 40 L50 60 L80 40" fill="none" stroke="#ffd700" stroke-width="4"/>
+                        <circle cx="50" cy="40" r="12" fill="#ff4d6d"/>
+                    </svg>
+                </div>
+                <h2 class="slide-title">أمنياتي لكِ بالبهجة 💌</h2>
+                <p class="slide-text">
+                    وجودك جنبي هو <span class="highlight">أصدق حاجة حصلتلي</span>، ويا رب كل السنين الجاية تكون مليانة بالسعادة والنجاح اللي تستاهليهم، ودايمًا واخدة من الفرحة نصيب.
+                </p>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide">
+                <div class="slide-num">كل السنين القادمة ❤️</div>
+                <div class="slide-icon">
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
+                        <path d="M15,50 Q50,100 85,50 Q70,10 50,35 Q30,10 15,50 Z" fill="#ff4d6d" stroke="#ffd700" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h2 class="slide-title">إلى الأبد معًا.. بحبك 💕</h2>
+                <p class="slide-text">
+                    كل سنة وانتِ طيبة يا قلبي، يا رب سنة جديدة من عمرك تخبي لكِ كل الخير اللي في العالم، ودايمًا ايدك في ايدي، وضحكتك ماليّة عليا الدنيا. <span class="highlight">بحبك جدًا</span>، وعقبال مليون سنة وانتِ منورة حياتي.
+                </p>
+                <div style="margin-top: 25px;">
+                    <button class="sparkle-btn" onclick="burstHeartsEffect()">اضغطي لتنثري الحب! ❤️🎉</button>
+                </div>
+            </div>
+
+            <!-- Custom Controls -->
+            <div class="controls-wrapper">
+                <button class="nav-btn" id="next-btn" onclick="nextSlide()">
+                    التالي ✨
+                </button>
+                <button class="nav-btn disabled" id="prev-btn" onclick="prevSlide()">
+                    السابق 💌
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript For Interactivity and Particle Animations -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            // Update Buttons State
+            if (currentSlide === 0) {
+                prevBtn.classList.add('disabled');
+            } else {
+                prevBtn.classList.remove('disabled');
+            }
+
+            if (currentSlide === slides.length - 1) {
+                nextBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'flex';
+                nextBtn.innerText = 'التالي ✨';
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+                triggerBurst(4); // Small burst of hearts on slide switch
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        const bgMusic = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        const speakerWaves = document.getElementById('speaker-waves');
+
+        function startSurprise() {
+            // Fade out intro screen
+            document.getElementById('intro-screen').classList.add('fade-out');
+            
+            // Fade in story screen
+            setTimeout(() => {
+                document.getElementById('intro-screen').style.display = 'none';
+                document.getElementById('story-screen').classList.add('active');
+                musicToggle.style.display = 'flex';
+            }, 1000);
+
+            // Play ambient music
+            bgMusic.volume = 0.4;
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+            }).catch(e => {
+                console.log("Autoplay waiting for manual toggle if blocked.");
+            });
+
+            // Trigger main burst of hearts
+            triggerBurst(30);
+        }
+
+        let isMusicPlaying = false;
+        musicToggle.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                speakerWaves.style.display = 'none';
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play();
+                speakerWaves.style.display = 'block';
+                isMusicPlaying = true;
+            }
+        });
+
+        // ================= CANVAS HEARTS BACKGROUND & PARTICLE SYSTEM =================
+        const canvas = document.getElementById('canvas-hearts');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        class Heart {
+            constructor(x, y, size, speedX, speedY, opacity, color, isExplosion = false) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.speedX = speedX;
+                this.speedY = speedY;
+                this.opacity = opacity;
+                this.color = color;
+                this.isExplosion = isExplosion;
+                this.decay = isExplosion ? 0.008 + Math.random() * 0.012 : 0;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.translate(this.x, this.y);
+                ctx.beginPath();
+                const topCurveHeight = this.size * 0.3;
+                ctx.moveTo(0, topCurveHeight);
+                ctx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, topCurveHeight, 0, this.size);
+                ctx.bezierCurveTo(this.size, topCurveHeight, this.size/2, -this.size/2, 0, topCurveHeight);
+                ctx.closePath();
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = this.isExplosion ? 12 : 4;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.isExplosion) {
+                    this.opacity -= this.decay;
+                    this.speedY += 0.04; // Gravity effect
+                } else {
+                    if (this.y < -this.size) {
+                        this.y = height + this.size;
+                        this.x = Math.random() * width;
+                    }
+                }
+            }
+        }
+
+        const heartsArray = [];
+        const colors = ['#ff4d6d', '#ff758f', '#ff85a1', '#f72585', '#ffb5a7', '#ffd700'];
+
+        // Initial background floating hearts
+        for (let i = 0; i < 40; i++) {
+            const size = Math.random() * 14 + 7;
+            heartsArray.push(new Heart(
+                Math.random() * width,
+                Math.random() * height,
+                size,
+                (Math.random() - 0.5) * 0.4,
+                -(Math.random() * 0.7 + 0.3),
+                Math.random() * 0.5 + 0.15,
+                colors[Math.floor(Math.random() * colors.length)],
+                false
+            ));
+        }
+
+        function triggerBurst(count) {
+            const centerX = width / 2;
+            const centerY = height / 2;
+
+            for (let i = 0; i < count; i++) {
+                const size = Math.random() * 22 + 8;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 2;
+                heartsArray.push(new Heart(
+                    centerX + (Math.random() - 0.5) * 80,
+                    centerY + (Math.random() - 0.5) * 80,
+                    size,
+                    Math.cos(angle) * speed,
+                    Math.sin(angle) * speed - 1.5,
+                    1,
+                    colors[Math.floor(Math.random() * colors.length)],
+                    true
+                ));
+            }
+        }
+
+        function burstHeartsEffect() {
+            for (let j = 0; j < 4; j++) {
+                setTimeout(() => {
+                    triggerBurst(25);
+                }, j * 180);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = heartsArray.length - 1; i >= 0; i--) {
+                heartsArray[i].update();
+                heartsArray[i].draw();
+
+                if (heartsArray[i].isExplosion && heartsArray[i].opacity <= 0) {
+                    heartsArray.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
